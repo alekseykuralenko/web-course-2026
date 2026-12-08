@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="forest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen-Money</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M9 21 C9 12 16 8 23 9 C23 17 19 23 11 23 M9 23 L17 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Zen-Money</h1>
+          <p>Спокойный учёт доходов и расходов</p>
+        </div>
+      </div>
+      <div class="themes" role="group" aria-label="Цветовая тема">
+        <button type="button" class="swatch swatch--forest" data-theme-btn="forest" title="Лес" aria-label="Тема Лес"></button>
+        <button type="button" class="swatch swatch--ocean" data-theme-btn="ocean" title="Океан" aria-label="Тема Океан"></button>
+        <button type="button" class="swatch swatch--wine" data-theme-btn="wine" title="Вино" aria-label="Тема Вино"></button>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Сводка">
+      <article class="stat stat--income"><span>Доходы</span><strong id="sum-income">0 ₽</strong></article>
+      <article class="stat stat--expense"><span>Расходы</span><strong id="sum-expense">0 ₽</strong></article>
+      <article class="stat stat--balance"><span>Баланс</span><strong id="sum-balance">0 ₽</strong></article>
+      <div class="share" aria-hidden="true"><div id="share-bar" class="share__bar"></div></div>
+    </section>
+
+    <div class="layout">
+      <aside class="side">
+        <section class="panel">
+          <h2 id="form-title">Новая операция</h2>
+          <form id="tx-form" class="form" novalidate>
+            <div class="type-switch" role="radiogroup" aria-label="Тип операции">
+              <label><input type="radio" name="type" value="expense" checked><span>Расход</span></label>
+              <label><input type="radio" name="type" value="income"><span>Доход</span></label>
+            </div>
+            <label class="field">Сумма
+              <input id="amount" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+            <label class="field">Категория
+              <select id="category"></select>
+            </label>
+            <label class="field">Дата
+              <input id="date" type="date">
+            </label>
+            <label class="field">Комментарий
+              <input id="comment" type="text" maxlength="200" placeholder="Необязательно">
+            </label>
+            <p id="form-error" class="form-error" role="alert"></p>
+            <div class="row">
+              <button id="submit-btn" class="btn btn--primary" type="submit">Добавить</button>
+              <button id="cancel-btn" class="btn btn--ghost" type="button" hidden>Отмена</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Новая категория</h2>
+          <form id="cat-form" class="form" novalidate>
+            <label class="field">Название
+              <input id="cat-name" type="text" maxlength="50" placeholder="Например, Кафе">
+            </label>
+            <label class="field">Тип
+              <select id="cat-type">
+                <option value="expense">Расход</option>
+                <option value="income">Доход</option>
+              </select>
+            </label>
+            <button class="btn btn--ghost" type="submit">Создать категорию</button>
+          </form>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="panel filters" id="filters">
+          <label class="field">Категория
+            <select id="f-category"></select>
+          </label>
+          <label class="field">Тип
+            <select id="f-type">
+              <option value="">Все</option>
+              <option value="income">Доходы</option>
+              <option value="expense">Расходы</option>
+            </select>
+          </label>
+          <label class="field">С
+            <input id="f-from" type="date">
+          </label>
+          <label class="field">По
+            <input id="f-to" type="date">
+          </label>
+          <button id="f-reset" class="btn btn--ghost" type="button">Сбросить</button>
+        </section>
+
+        <ul id="list" class="list"></ul>
+        <p id="empty" class="empty" hidden>Операций не найдено</p>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

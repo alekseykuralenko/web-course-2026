@@ -1,7 +1,6 @@
 import { generateSecretNumber, checkAttempt, isValidAttempt } from './model.js';
 import { renderHistory, showMessage, clearMessage, getAttemptValue, clearInput, setAttemptsCount, disableGame, elements } from './view.js';
 
-// Состояние игры (инкапсулировано в модуле, не засоряет глобальную область)
 let state = {
     secret: '',
     history: [],
@@ -21,8 +20,6 @@ function initGame() {
     setAttemptsCount(0);
     disableGame(false);
     
-    // Подсказка для проверки преподавателем (можно удалить перед сдачей)
-    console.log('Для тестирования, загаданное число:', state.secret); 
 }
 
 function handleAttempt() {
@@ -42,6 +39,7 @@ function handleAttempt() {
     }
 
     state.attempts++;
+    
     const result = checkAttempt(state.secret, attempt);
     
     state.history.push({ attempt, ...result });
@@ -61,12 +59,10 @@ function handleRestart() {
     initGame();
 }
 
-// Инициализация событий (Controller связывает View и Model)
 elements.submitBtn.addEventListener('click', handleAttempt);
 elements.attemptInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') handleAttempt();
 });
 elements.restartBtn.addEventListener('click', handleRestart);
 
-// Запуск при загрузке
 initGame();

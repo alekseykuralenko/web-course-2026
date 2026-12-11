@@ -31,7 +31,7 @@ export function spawnApple(state) {
 }
 
 export function updateDirection(state, newDirection) {
-    // Запрет разворота на 180°
+    
     const isOpposite =
         newDirection.x === -state.direction.x &&
         newDirection.y === -state.direction.y;
@@ -47,13 +47,11 @@ export function moveSnake(state) {
         y: state.snake[0].y + state.direction.y
     };
 
-    // Столкновение со стеной
     if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
         state.isGameOver = true;
         return;
     }
 
-    // Столкновение с собой
     if (state.snake.some(segment => segment.x === head.x && segment.y === head.y)) {
         state.isGameOver = true;
         return;
@@ -61,7 +59,6 @@ export function moveSnake(state) {
 
     state.snake.unshift(head);
 
-    // Съели яблоко?
     if (head.x === state.apple.x && head.y === state.apple.y) {
         state.score++;
         spawnApple(state);

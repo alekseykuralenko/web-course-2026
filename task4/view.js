@@ -43,7 +43,6 @@ export function disableGame(disabled) {
     submitBtn.style.opacity = disabled ? '0.5' : '1';
 }
 
-// Экспорт элементов для навешивания событий в контроллере
 export const elements = {
     submitBtn,
     restartBtn,

@@ -1,4 +1,3 @@
-// Генерация случайного числа из 4 уникальных цифр
 export function generateSecretNumber() {
     const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     let secret = '';
@@ -9,7 +8,6 @@ export function generateSecretNumber() {
     return secret;
 }
 
-// Подсчет быков и коров
 export function checkAttempt(secret, attempt) {
     let bulls = 0;
     let cows = 0;
@@ -23,7 +21,6 @@ export function checkAttempt(secret, attempt) {
     return { bulls, cows };
 }
 
-// Валидация ввода (ровно 4 цифры, все разные)
 export function isValidAttempt(attempt) {
     if (!/^\d{4}$/.test(attempt)) return false;
     const uniqueDigits = new Set(attempt.split(''));

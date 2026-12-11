@@ -123,6 +123,8 @@ h1 {
     padding: 20px;
     color: #94a3b8;
     font-size: 1rem;
+    min-height: 60px; 
+    transition: opacity 0.3s;
 }
 
 .loading {

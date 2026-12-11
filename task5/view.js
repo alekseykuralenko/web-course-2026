@@ -3,7 +3,6 @@ const statusEl = document.getElementById('status');
 const startBtn = document.getElementById('start-btn');
 const pads = document.querySelectorAll('.pad');
 
-// Web Audio API для генерации звуков
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 const FREQUENCIES = {
     green: 261.63,

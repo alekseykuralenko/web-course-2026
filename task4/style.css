@@ -6,8 +6,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #0f172a; /* Темно-синий фон */
-    color: #e2e8f0; /* Светлый текст */
+    background-color: #0f172a; 
+    color: #e2e8f0; 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,7 +16,7 @@ body {
 }
 
 .container {
-    background-color: #1e293b; /* Чуть светлее для карточки */
+    background-color: #1e293b; 
     border: 1px solid #334155;
     border-radius: 12px;
     padding: 2rem;
@@ -27,7 +27,7 @@ body {
 
 h1 {
     text-align: center;
-    color: #4ade80; /* Темно-зеленый акцент */
+    color: #4ade80; 
     margin-bottom: 0.5rem;
 }
 
@@ -47,7 +47,7 @@ h1 {
 
 .input-group {
     display: flex;
-    flex-direction: column; /* На телефонах: поле и кнопка друг под другом */
+    flex-direction: column; 
     gap: 10px;
 }
 
@@ -58,7 +58,7 @@ h1 {
 }
 
 input {
-    width: 100%; /* Гарантированно занимает всю ширину контейнера */
+    width: 100%; 
     padding: 12px;
     border-radius: 8px;
     border: 2px solid #334155;
@@ -69,17 +69,17 @@ input {
     letter-spacing: 4px;
     outline: none;
     transition: border-color 0.3s;
-    box-sizing: border-box; /* Важно: чтобы padding не увеличивал ширину больше 100% */
+    box-sizing: border-box; 
 }
 input:focus {
-    border-color: #881337; /* Бордовый акцент при фокусе */
+    border-color: #881337; 
 }
 
 button {
     padding: 12px 20px;
     border-radius: 8px;
     border: none;
-    background-color: #881337; /* Бордовый */
+    background-color: #881337; 
     color: white;
     font-size: 1rem;
     font-weight: bold;
@@ -133,7 +133,7 @@ button:disabled {
     background-color: #0f172a;
     padding: 10px 15px;
     border-radius: 6px;
-    border-left: 4px solid #881337; /* Бордовый акцент */
+    border-left: 4px solid #881337; 
     font-family: monospace;
     font-size: 1rem;
 }
@@ -141,7 +141,7 @@ button:disabled {
 .restart-btn {
     width: 100%;
     margin-top: 1.5rem;
-    background-color: #166534; /* Темно-зеленый */
+    background-color: #166534; 
 }
 
 .restart-btn:hover {

@@ -1,0 +1,38 @@
+<main class="container">
+  <h1>Быки и коровы</h1>
+  <p class="rules">Компьютер загадал 4-значное число с неповторяющимися цифрами. Угадайте его!</p>
+
+  <div class="game-area">
+    <div class="input-group">
+      <input
+        type="text"
+        maxlength="4"
+        placeholder="1234"
+        inputmode="numeric"
+        [(ngModel)]="attemptInput"
+        [disabled]="game.isGameOver"
+        (keydown.enter)="onSubmit()"
+      />
+      <button type="button" (click)="onSubmit()" [disabled]="game.isGameOver">Ход</button>
+    </div>
+
+    <p class="message" [class.message--error]="isError">{{ message }}</p>
+    <p class="game-over" *ngIf="game.isGameOver">Игра окончена. Нажмите «Новая игра».</p>
+    <p class="stats">Попыток: <span>{{ game.attemptsCount }}</span></p>
+  </div>
+
+  <div class="history-area">
+    <h2>История ходов</h2>
+    <p class="empty" *ngIf="game.history.length === 0">Ходов пока нет</p>
+    <ul class="history-list">
+      <li *ngFor="let item of game.history; let i = index">
+        {{ i + 1 }}. {{ item.attempt }} → {{ item.bulls }} бык., {{ item.cows }} кор.
+      </li>
+    </ul>
+  </div>
+
+  <button type="button" class="restart-btn" (click)="onRestart()">Новая игра</button>
+
+  <!-- из папки task15/published/ ссылка ведёт в корень репозитория, на список лаб -->
+  <a href="../../" class="back-link">← Назад к списку лаб</a>
+</main>
